@@ -66,7 +66,7 @@ Boardaは、アプリ内に1つだけ存在する掲示板の中に複数のユ�
 - セキュリティ上重要な判定は、必ずサーバーまたはデータベース側でも行う
 - Supabaseのシークレットキーをクライアントへ公開しない
 - 実装変更時は関連ドキュメントも更新する
-- `pnpm run lint`、`pnpm run typecheck`、`pnpm run build`が通る状態を維持する
+- `pnpm run check` が通る状態を維持する
 
 ### 2.3 Codexへの基本指示
 
@@ -997,13 +997,10 @@ NEXT_PUBLIC_APP_URL=
 ### 推奨確認コマンド
 
 ```bash
-pnpm run lint
-pnpm run typecheck
-pnpm run test
-pnpm run build
+pnpm run check
 ```
 
-存在しないスクリプトは、プロジェクト方針に応じて追加または省略します。
+`check` は lint、typecheck、build をまとめて実行します。
 
 ---
 
@@ -1158,10 +1155,7 @@ pnpm run build
 
 ## 実行する確認
 
-- [ ] `pnpm run lint`
-- [ ] `pnpm run typecheck`
-- [ ] `pnpm run test`
-- [ ] `pnpm run build`
+- [ ] `pnpm run check`
 
 ## 作業完了時の報告内容
 
@@ -1252,13 +1246,10 @@ Before making changes, read:
 Run the available checks before completing work:
 
 ```bash
-pnpm run lint
-pnpm run typecheck
-pnpm run test
-pnpm run build
+pnpm run check
 ```
 
-If a command does not exist, report that fact instead of pretending it passed.
+Report any failing subcommand instead of pretending the check passed.
 
 ## Completion report
 
