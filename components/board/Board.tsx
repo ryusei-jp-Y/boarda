@@ -170,27 +170,53 @@ export default function BoardApp() {
     return "リアルタイム準備中";
   }, [realtimeStatus]);
 
+  const statusTone = pageError
+    ? "status-card--average"
+    : isLoading
+      ? "status-card--primary"
+      : canEdit
+        ? "status-card--pass"
+        : "status-card--average";
+
+  const realtimeTone =
+    realtimeStatus === "connected"
+      ? "connection-chip--connected"
+      : realtimeStatus === "error" || realtimeStatus === "disconnected"
+        ? "connection-chip--waiting"
+        : "connection-chip--preparing";
+
   return (
-    <main className="min-h-screen bg-[#f3ead8] text-[#241b15]">
-      <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-5 py-6 sm:px-8 lg:px-10">
-        <header className="mb-6 flex flex-col gap-2 border-b border-[#b99263] pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <main className="app-shell">
+      <div className="aurora" aria-hidden="true">
+        <span className="aurora__blob aurora__blob--1" />
+        <span className="aurora__blob aurora__blob--2" />
+        <span className="aurora__blob aurora__blob--3" />
+      </div>
+
+      <div className="app-container">
+        <header className="main-header">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#7b4a28]">
-              single shared board
-            </p>
-            <h1 className="mt-1 text-4xl font-black sm:text-5xl">Boarda</h1>
+            <p className="overline">Single shared board</p>
+            <h1 className="main-header__name">Boarda</h1>
           </div>
-          <p className="max-w-md text-sm leading-6 text-[#5d4636]">
+          <p className="main-header__description">
             ひとつだけの掲示板に、伝言の紙を重ねるように最新のメッセージを貼ります。
           </p>
         </header>
 
-        <section className="grid flex-1 gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-          <div className="rounded-sm border-4 border-[#6f4428] bg-[#8f5b35] p-3 shadow-[0_18px_50px_rgba(71,43,24,0.22)]">
-            <article className="min-h-[420px] rounded-sm border border-[#4f2e1c] bg-[#b17445] p-4">
-              <div className="flex min-h-[380px] flex-col justify-between rounded-sm border border-[#d9b37b] bg-[#fff7df] p-5 shadow-inner sm:p-7">
+        <section className="board-layout">
+          <article className="panel message-panel">
+            <div className="panel__title">
+              <span className="panel__title-mark" aria-hidden="true" />
+              Current message
+            </div>
+            <div className="message-card">
                 {isLoading ? (
-                  <BoardState title="読み込み中" body="掲示板を確認しています。" />
+                  <BoardState
+                    title="読み込み中"
+                    body="掲示板を確認しています。"
+                    isBusy
+                  />
                 ) : pageError ? (
                   <BoardState
                     title="読み込めませんでした"
@@ -200,14 +226,16 @@ export default function BoardApp() {
                   />
                 ) : board ? (
                   <>
-                    <p className="whitespace-pre-wrap break-words text-xl font-semibold leading-9 text-[#2c2119] sm:text-2xl">
+                    <p className="message-card__body">
                       {board.message}
                     </p>
-                    <div className="mt-8 border-t border-[#dfc894] pt-4 text-sm text-[#6a4e39]">
-                      <p className="font-bold text-[#3f2b1e]">
+                    <div className="message-card__meta">
+                      <p className="message-card__author">
                         {board.nickname ?? "名無しの書き手"}
                       </p>
-                      <p className="mt-1">最終更新: {formatDateTime(updatedAt)}</p>
+                      <p className="message-card__time">
+                        最終更新: {formatDateTime(updatedAt)}
+                      </p>
                     </div>
                   </>
                 ) : (
@@ -216,20 +244,20 @@ export default function BoardApp() {
                     body="最初のメッセージを書いて掲示板を始めましょう。"
                   />
                 )}
-              </div>
-            </article>
-          </div>
+            </div>
+          </article>
 
-          <aside className="flex flex-col gap-4">
+          <aside className="side-stack">
             <section
-              className="border border-[#c59d67] bg-[#fffaf0] p-5"
+              className={`panel status-card ${statusTone}`}
               aria-live="polite"
             >
-              <h2 className="text-lg font-bold">編集状態</h2>
-              <p className="mt-3 text-2xl font-black text-[#3d2a1d]">
-                {statusText}
+              <p className="panel__title">Edit status</p>
+              <h2 className="status-card__value">{statusText}</h2>
+              <p className={`connection-chip ${realtimeTone}`}>
+                <span className="connection-chip__dot" aria-hidden="true" />
+                {realtimeText}
               </p>
-              <p className="mt-2 text-sm text-[#6b5140]">{realtimeText}</p>
             </section>
 
             <EditForm
@@ -239,17 +267,17 @@ export default function BoardApp() {
               onFailure={setSuccessMessage}
             />
 
-            <div aria-live="polite">
+            <div className="toast-region" aria-live="polite">
               {successMessage ? (
-                <p className="border border-[#5c8b5a] bg-[#f1fbef] px-4 py-3 text-sm font-semibold text-[#2b642f]">
-                  {successMessage}
+                <p className="toast toast--success">
+                  <span aria-hidden="true">✓</span> {successMessage}
                 </p>
               ) : null}
             </div>
           </aside>
         </section>
 
-        <footer className="mt-8 border-t border-[#c9a56f] pt-4 text-xs text-[#73533f]">
+        <footer className="app-footer">
           Boarda MVP / 投稿内容はHTMLとして実行されません。
         </footer>
       </div>
@@ -262,19 +290,25 @@ function BoardState({
   body,
   actionLabel,
   onAction,
+  isBusy = false,
 }: {
   title: string;
   body: string;
   actionLabel?: string;
   onAction?: () => void;
+  isBusy?: boolean;
 }) {
   return (
-    <div className="flex min-h-[320px] flex-col items-center justify-center text-center">
-      <h2 className="text-2xl font-black">{title}</h2>
-      <p className="mt-3 max-w-sm leading-7 text-[#6a4e39]">{body}</p>
+    <div className="board-state" role="status" aria-live="polite">
+      <span
+        className={`board-state__pulse${isBusy ? " board-state__pulse--busy" : ""}`}
+        aria-hidden="true"
+      />
+      <h2>{title}</h2>
+      <p>{body}</p>
       {actionLabel && onAction ? (
         <button
-          className="mt-5 min-h-11 border border-[#6f4428] bg-[#6f4428] px-5 py-2 font-bold text-white transition hover:bg-[#4f2e1c] focus:outline-none focus:ring-4 focus:ring-[#dcb173]"
+          className="btn btn--primary"
           type="button"
           onClick={onAction}
         >
@@ -349,66 +383,72 @@ function EditForm({
 
   return (
     <form
-      className="border border-[#c59d67] bg-[#fffaf0] p-5"
+      className="panel edit-form"
       onSubmit={handleSubmit}
     >
-      <h2 className="text-lg font-bold">掲示板を貼り替える</h2>
+      <p className="panel__title">Update board</p>
+      <h2 className="edit-form__heading">掲示板を貼り替える</h2>
 
-      <div className="mt-5">
-        <div className="flex items-end justify-between gap-3">
-          <label className="font-semibold" htmlFor="message">
+      <div className="form-field">
+        <div className="form-field__label-row">
+          <label htmlFor="message">
             メッセージ
           </label>
-          <span className="text-xs text-[#725541]">{getMessageCount(message)}</span>
+          <span className="form-field__count">{getMessageCount(message)}</span>
         </div>
         <textarea
           id="message"
-          className="mt-2 min-h-36 w-full resize-y border border-[#b48a58] bg-white px-3 py-3 leading-7 outline-none transition focus:border-[#5d3824] focus:ring-4 focus:ring-[#dcb173]"
           value={message}
           maxLength={BOARD_LIMITS.messageMaxLength}
           disabled={!canEdit || isSubmitting}
+          aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "message-error" : undefined}
           onChange={(event) => setMessage(event.target.value)}
         />
         {fieldErrors.message ? (
-          <p id="message-error" className="mt-2 text-sm font-semibold text-[#a12f1f]">
+          <p id="message-error" className="form-field__error">
             {fieldErrors.message.join(" ")}
           </p>
         ) : null}
       </div>
 
-      <div className="mt-4">
-        <label className="font-semibold" htmlFor="nickname">
+      <div className="form-field">
+        <label htmlFor="nickname">
           ニックネーム
         </label>
         <input
           id="nickname"
-          className="mt-2 min-h-11 w-full border border-[#b48a58] bg-white px-3 py-2 outline-none transition focus:border-[#5d3824] focus:ring-4 focus:ring-[#dcb173]"
           value={nickname}
           maxLength={BOARD_LIMITS.nicknameMaxLength}
           disabled={!canEdit || isSubmitting}
+          aria-invalid={Boolean(fieldErrors.nickname)}
           aria-describedby={fieldErrors.nickname ? "nickname-error" : undefined}
           onChange={(event) => setNickname(event.target.value)}
         />
         {fieldErrors.nickname ? (
-          <p id="nickname-error" className="mt-2 text-sm font-semibold text-[#a12f1f]">
+          <p id="nickname-error" className="form-field__error">
             {fieldErrors.nickname.join(" ")}
           </p>
         ) : null}
       </div>
 
       {formError ? (
-        <p className="mt-4 border border-[#d07a62] bg-[#fff2ed] px-3 py-2 text-sm font-semibold text-[#9a2f1f]">
-          {formError}
+        <p className="banner banner--error">
+          <span aria-hidden="true">!</span> {formError}
         </p>
       ) : null}
 
       <button
-        className="mt-5 min-h-12 w-full border border-[#5d3824] bg-[#5d3824] px-4 py-3 font-black text-white transition hover:bg-[#3d2417] focus:outline-none focus:ring-4 focus:ring-[#dcb173] disabled:cursor-not-allowed disabled:border-[#b7a38b] disabled:bg-[#b7a38b]"
+        className="btn btn--primary edit-form__submit"
         type="submit"
         disabled={!canEdit || isSubmitting}
       >
-        {isSubmitting ? "更新中" : canEdit ? "貼り替える" : "まだ編集できません"}
+        {isSubmitting ? (
+          <>
+            <span className="spinner" aria-hidden="true" />
+            更新中
+          </>
+        ) : canEdit ? "貼り替える" : "まだ編集できません"}
       </button>
     </form>
   );

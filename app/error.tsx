@@ -7,12 +7,18 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <main className="min-h-screen bg-[#f3ead8] px-6 py-10 text-[#241b15]">
-      <div className="mx-auto max-w-3xl border border-[#c59d67] bg-[#fffaf0] p-6">
-        <h1 className="text-2xl font-black">エラーが発生しました</h1>
-        <p className="mt-3 text-[#6b5140]">時間をおいて再度お試しください。</p>
+    <main className="state-page">
+      <div className="aurora" aria-hidden="true">
+        <span className="aurora__blob aurora__blob--1" />
+        <span className="aurora__blob aurora__blob--2" />
+        <span className="aurora__blob aurora__blob--3" />
+      </div>
+      <div className="panel state-page__panel">
+        <p className="overline">System notice</p>
+        <h1>エラーが発生しました</h1>
+        <p>時間をおいて再度お試しください。</p>
         <button
-          className="mt-5 border border-[#5d3824] bg-[#5d3824] px-4 py-2 font-bold text-white"
+          className="btn btn--primary"
           type="button"
           onClick={reset}
         >

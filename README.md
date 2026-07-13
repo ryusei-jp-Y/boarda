@@ -49,7 +49,7 @@ Boarda は、アプリ内にひとつだけ存在する掲示板へ、複数の�
 - Tailwind CSS
 - Supabase PostgreSQL
 - Supabase Realtime
-- npm
+- pnpm
 - Volta
 
 ## 構造 / 設計
@@ -105,10 +105,10 @@ supabase/
 
 ## セットアップ
 
-Node.js は Volta で `20.19.0` を想定しています。
+Node.js は Volta で `24.18.0` を想定しています。
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env.local
 ```
 
@@ -132,7 +132,7 @@ supabase/migrations/20260712130000_create_boarda_schema.sql
 開発サーバーを起動します。
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 ブラウザで `http://localhost:3000` を開きます。
@@ -140,10 +140,8 @@ npm run dev
 ## 確認コマンド
 
 ```bash
-npm run lint
-npm run typecheck
-npm run build
-npm audit --omit=dev --audit-level=moderate
+pnpm run check
+pnpm audit --prod --audit-level moderate
 ```
 
 ## 仕様書

@@ -51,7 +51,7 @@ Boardaは、アプリ内に1つだけ存在する掲示板の中に複数のユ�
 | スタイリング | 未定 |
 | フォーム管理 | 原則としてReact標準機能を使用 |
 | バリデーション | 未定（候補: Zod） |
-| パッケージマネージャー | npm |
+| パッケージマネージャー | pnpm |
 | Node.js管理 | Voltaを想定 |
 
 ※暫定 / 特にDB周りは再考の余地あり
@@ -66,7 +66,7 @@ Boardaは、アプリ内に1つだけ存在する掲示板の中に複数のユ�
 - セキュリティ上重要な判定は、必ずサーバーまたはデータベース側でも行う
 - Supabaseのシークレットキーをクライアントへ公開しない
 - 実装変更時は関連ドキュメントも更新する
-- `npm run lint`、`npm run typecheck`、`npm run build`が通る状態を維持する
+- `pnpm run lint`、`pnpm run typecheck`、`pnpm run build`が通る状態を維持する
 
 ### 2.3 Codexへの基本指示
 
@@ -997,10 +997,10 @@ NEXT_PUBLIC_APP_URL=
 ### 推奨確認コマンド
 
 ```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
+pnpm run lint
+pnpm run typecheck
+pnpm run test
+pnpm run build
 ```
 
 存在しないスクリプトは、プロジェクト方針に応じて追加または省略します。
@@ -1158,10 +1158,10 @@ npm run build
 
 ## 実行する確認
 
-- [ ] `npm run lint`
-- [ ] `npm run typecheck`
-- [ ] `npm run test`
-- [ ] `npm run build`
+- [ ] `pnpm run lint`
+- [ ] `pnpm run typecheck`
+- [ ] `pnpm run test`
+- [ ] `pnpm run build`
 
 ## 作業完了時の報告内容
 
@@ -1252,10 +1252,10 @@ Before making changes, read:
 Run the available checks before completing work:
 
 ```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
+pnpm run lint
+pnpm run typecheck
+pnpm run test
+pnpm run build
 ```
 
 If a command does not exist, report that fact instead of pretending it passed.
