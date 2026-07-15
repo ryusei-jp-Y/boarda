@@ -47,7 +47,7 @@ Boardaは、アプリ内に1つだけ存在する掲示板の中に複数のユ�
 | バックエンド | Supabase |
 | データベース | Supabase PostgreSQL |
 | リアルタイム更新 | Supabase Realtime |
-| ホスティング | 未定（候補: Vercel） |
+| ホスティング | 未定（Vercel は不採用） |
 | スタイリング | 未定 |
 | フォーム管理 | 原則としてReact標準機能を使用 |
 | バリデーション | 未定（候補: Zod） |
@@ -1278,7 +1278,7 @@ Report:
 | TBD-006 | スタイリング | CSS Modules / Tailwind CSS / その他 | 未定 |
 | TBD-007 | 更新確認ダイアログ | あり / なし | 未定 |
 | TBD-008 | 初期メッセージ | 固定文言 / 空状態 | 未定 |
-| TBD-009 | デプロイ先 | Vercel / その他 | 未定 |
+| TBD-009 | デプロイ先 | その他（Vercel 不採用） | 未定 |
 | TBD-010 | 検索エンジン | index / noindex | 未定 |
 | TBD-011 | 匿名ID保存方法 | Cookie / その他 | 未定 |
 | TBD-012 | 不正利用対策 | IDのみ / CAPTCHA等 | 未定 |
