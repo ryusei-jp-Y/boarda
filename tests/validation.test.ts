@@ -8,7 +8,7 @@ import {
   validatePostInput,
 } from "../lib/board/validation";
 
-const VALID_IDEMPOTENCY_KEY = "123e4567-e89b-42d3-a456-426614174000";
+const VALID_IDEMPOTENCY_UUID = "123e4567-e89b-42d3-a456-426614174000";
 
 test("counts a composed emoji as one grapheme", () => {
   assert.equal(countGraphemes("👨‍👩‍👧‍👦"), 1);
@@ -23,7 +23,7 @@ test("accepts 200 composed emoji as 200 graphemes", () => {
     size: "medium",
     x: 100,
     y: 100,
-    idempotencyKey: VALID_IDEMPOTENCY_KEY,
+    idempotencyKey: VALID_IDEMPOTENCY_UUID,
   });
   assert.equal(validatePostInput(input).message, undefined);
 });
@@ -36,7 +36,7 @@ test("trims outer whitespace and preserves internal line breaks", () => {
     size: "medium",
     x: 100,
     y: 100,
-    idempotencyKey: VALID_IDEMPOTENCY_KEY,
+    idempotencyKey: VALID_IDEMPOTENCY_UUID,
   });
   assert.equal(input.message, "最初の行\n\n次の行");
   assert.equal(input.nickname, "書き手");
@@ -50,7 +50,7 @@ test("requires a nickname and validates grapheme limits", () => {
     size: "medium",
     x: 100,
     y: 100,
-    idempotencyKey: VALID_IDEMPOTENCY_KEY,
+    idempotencyKey: VALID_IDEMPOTENCY_UUID,
   });
   assert.deepEqual(validatePostInput(base).nickname, [
     "ニックネームを入力してください",
@@ -74,7 +74,7 @@ test("normalizes width, case, spaces, and separators for NG matching", () => {
     size: "small",
     x: 100,
     y: 100,
-    idempotencyKey: VALID_IDEMPOTENCY_KEY,
+    idempotencyKey: VALID_IDEMPOTENCY_UUID,
   });
   assert.deepEqual(validatePostInput(input, ngWords).message, [
     "投稿できない表現が含まれています",
@@ -91,7 +91,7 @@ test("keeps every paper and its 24px margin inside the board", () => {
       size,
       x: BOARD_DIMENSIONS.width - dimensions.width - BOARD_DIMENSIONS.edgePadding,
       y: BOARD_DIMENSIONS.height - dimensions.height - BOARD_DIMENSIONS.edgePadding,
-      idempotencyKey: VALID_IDEMPOTENCY_KEY,
+      idempotencyKey: VALID_IDEMPOTENCY_UUID,
     });
     assert.equal(validatePostInput(valid).position, undefined);
 
