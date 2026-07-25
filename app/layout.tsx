@@ -1,27 +1,14 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const notoSansJp = Noto_Sans_JP({
-  variable: "--font-noto-sans-jp",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://boarda.yamanari.dev"),
   title: "Boarda",
-  description: "ひとつだけの掲示板をリアルタイムに貼り替えるWebサービス",
-  robots: {
-    index: false,
-    follow: false,
-  },
+  description: "好きな場所に投稿できる、みんなの掲示板です。",
+  icons: { icon: "/icon.svg" },
   openGraph: {
     title: "Boarda",
-    description: "ひとつだけの掲示板をリアルタイムに貼り替えるWebサービス",
+    description: "好きな場所に投稿できる、みんなの掲示板です。",
     type: "website",
   },
 };
@@ -33,11 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body
-        className={`${inter.variable} ${notoSansJp.variable}`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

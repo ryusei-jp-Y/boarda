@@ -6,7 +6,13 @@ import reactHooks from "eslint-plugin-react-hooks";
 
 const eslintConfig = [
   {
-    ignores: ["next-env.d.ts", ".next/**", "node_modules/**"],
+    ignores: [
+      "next-env.d.ts",
+      ".next/**",
+      ".open-next/**",
+      ".wrangler/**",
+      "node_modules/**",
+    ],
   },
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],

@@ -1,0 +1,4 @@
+ANONYMOUS_ID_HASH_SECRET=replace-with-a-long-random-secret
+BOARDA_ADMIN_PASSWORD=replace-with-a-strong-admin-password
+BOARDA_ADMIN_SESSION_SECRET=replace-with-an-independent-32-byte-random-secret
+BOARDA_NG_WORDS=

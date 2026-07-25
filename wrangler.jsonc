@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "boarda",
+  "main": "custom-worker.ts",
+  "compatibility_date": "2026-07-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "boarda.yamanari.dev",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "boarda",
+      "database_id": "2dc57631-7cde-4974-86e4-03820f7ddf80",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "BOARDA_NG_WORDS": ""
+  },
+  "triggers": {
+    "crons": ["17 3 * * *"]
+  }
+}
