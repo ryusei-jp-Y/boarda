@@ -1,8 +1,7 @@
-import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { ANONYMOUS_COOKIE_NAME } from "@/lib/board/constants";
 
-const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
+const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -17,12 +16,12 @@ export function getOrCreateAnonymousId(request: NextRequest): AnonymousCookie {
   if (existing && UUID_PATTERN.test(existing)) {
     return {
       id: existing,
-      shouldSetCookie: false,
+      shouldSetCookie: true,
     };
   }
 
   return {
-    id: randomUUID(),
+    id: crypto.randomUUID(),
     shouldSetCookie: true,
   };
 }

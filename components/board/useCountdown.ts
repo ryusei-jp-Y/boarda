@@ -2,21 +2,22 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-export function useCountdown(nextEditableAt: string | null) {
-  const [now, setNow] = useState(() => Date.now());
+export function useCountdown(nextEditableAt: string | null, clockOffsetMs = 0) {
+  const [now, setNow] = useState(() => Date.now() + clockOffsetMs);
 
   useEffect(() => {
+    setNow(Date.now() + clockOffsetMs);
     if (!nextEditableAt) {
       return;
     }
 
     const timerId = window.setInterval(() => {
-      setNow(Date.now());
+      setNow(Date.now() + clockOffsetMs);
     }, 1000);
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
-        setNow(Date.now());
+        setNow(Date.now() + clockOffsetMs);
       }
     };
 
@@ -26,7 +27,7 @@ export function useCountdown(nextEditableAt: string | null) {
       window.clearInterval(timerId);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [nextEditableAt]);
+  }, [clockOffsetMs, nextEditableAt]);
 
   return useMemo(() => {
     if (!nextEditableAt) {

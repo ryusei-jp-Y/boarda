@@ -1,11 +1,30 @@
-import { createHmac } from "node:crypto";
+const encoder = new TextEncoder();
 
-export function hashAnonymousId(anonymousId: string): string {
-  const secret = process.env.ANONYMOUS_ID_HASH_SECRET;
-
+export async function hashAnonymousId(
+  anonymousId: string,
+  secret: string | undefined,
+): Promise<string> {
   if (!secret) {
     throw new Error("ANONYMOUS_ID_HASH_SECRET is not configured.");
   }
 
-  return createHmac("sha256", secret).update(anonymousId).digest("hex");
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    {
+      name: "HMAC",
+      hash: "SHA-256",
+    },
+    false,
+    ["sign"],
+  );
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(anonymousId),
+  );
+
+  return [...new Uint8Array(signature)]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
 }

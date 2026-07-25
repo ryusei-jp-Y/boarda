@@ -1,38 +1,55 @@
-import { Board, BoardRow, EditPermission } from "./types";
+import { BOARD_LIMITS } from "./constants";
+import type {
+  CooldownRow,
+  Post,
+  PostingBlockRow,
+  PostingPermission,
+  PostRow,
+} from "./types";
 
-export function mapBoardRow(row: BoardRow): Board {
+export function mapPostRow(row: PostRow, editorKey: string): Post {
   return {
     id: row.id,
+    sequence: row.sequence,
     message: row.message,
     nickname: row.nickname,
-    updatedAt: row.updated_at,
-    version: row.version,
+    color: row.color,
+    size: row.size,
+    x: row.x,
+    y: row.y,
+    createdAt: row.created_at,
+    isOwn: row.editor_key === editorKey,
   };
 }
-
-export function createEditPermission(
-  lastEditedAt: string | null,
+export function createPostingPermission(
+  cooldown: CooldownRow | null,
+  block: PostingBlockRow | null,
   now = new Date(),
-): EditPermission {
-  if (!lastEditedAt) {
+): PostingPermission {
+  const blockedUntil = block ? new Date(block.blocked_until) : null;
+  if (blockedUntil && blockedUntil > now) {
     return {
-      canEdit: true,
-      nextEditableAt: null,
-      remainingSeconds: 0,
+      canPost: false,
+      nextPostAt: null,
+      blockedUntil: blockedUntil.toISOString(),
+      remainingSeconds: Math.ceil((blockedUntil.getTime() - now.getTime()) / 1000),
     };
   }
 
-  const nextEditableDate = new Date(
-    new Date(lastEditedAt).getTime() + 300 * 1000,
-  );
-  const remainingSeconds = Math.max(
-    0,
-    Math.ceil((nextEditableDate.getTime() - now.getTime()) / 1000),
-  );
+  const nextPostAt = cooldown
+    ? new Date(
+        new Date(cooldown.last_edited_at).getTime() +
+          BOARD_LIMITS.cooldownSeconds * 1000,
+      )
+    : null;
+  const remainingSeconds = nextPostAt
+    ? Math.max(0, Math.ceil((nextPostAt.getTime() - now.getTime()) / 1000))
+    : 0;
 
   return {
-    canEdit: remainingSeconds === 0,
-    nextEditableAt: remainingSeconds === 0 ? null : nextEditableDate.toISOString(),
+    canPost: remainingSeconds === 0,
+    nextPostAt: remainingSeconds > 0 ? nextPostAt?.toISOString() ?? null : null,
+    blockedUntil: null,
     remainingSeconds,
   };
 }
